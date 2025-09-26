@@ -114,8 +114,8 @@ public class NumberTriangle {
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
-        ArrayList<NumberTriangle> previousLayer = new ArrayList<NumberTriangle>();
-        ArrayList<NumberTriangle> newLayer = new ArrayList<NumberTriangle>();
+        ArrayList<NumberTriangle> previousLayer = new ArrayList<>();
+        ArrayList<NumberTriangle> newLayer = new ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -137,11 +137,11 @@ public class NumberTriangle {
                     previousLayer.get(i).setLeft(newLayer.get(i));
                     previousLayer.get(i).setRight(newLayer.get(i + 1));
                 }
+
                 previousLayer.clear();
-                for(NumberTriangle triangle : newLayer) {
-                    previousLayer.add(triangle);
-                }
-                newLayer.clear();
+                ArrayList<NumberTriangle> temp = previousLayer;
+                previousLayer = newLayer;
+                newLayer = temp;
             }
 
             //read the next line
